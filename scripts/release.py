@@ -258,7 +258,7 @@ def publish_notes(repo, sha, path):
 
 
 def main(argv):
-    repo = os.environ.get("GITHUB_REPOSITORY", "NeilujD/jean-notch")
+    repo = os.environ.get("GITHUB_REPOSITORY", "neilujd-org/jean-notch")
     cmd = argv[1] if len(argv) > 1 else ""
     if cmd == "check-pr":
         errors = check_pr(os.environ.get("PR_TITLE", ""), os.environ.get("PR_BODY", ""),

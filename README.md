@@ -2,7 +2,7 @@
 
 # JeanNotch
 
-[![CI](https://github.com/NeilujD/jean-notch/actions/workflows/ci.yml/badge.svg)](https://github.com/NeilujD/jean-notch/actions/workflows/ci.yml)
+[![CI](https://github.com/neilujd-org/jean-notch/actions/workflows/ci.yml/badge.svg)](https://github.com/neilujd-org/jean-notch/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Unofficial.** JeanNotch is a community companion app. It is not affiliated with or endorsed
@@ -39,12 +39,15 @@ permissions, approve plans and stop sessions from the notch. See
 Needs macOS 14 or later and Jean with its HTTP server on. Homebrew is recommended:
 
 ```sh
-brew trust --cask neilujd/tap/jean-notch
-brew install --cask neilujd/tap/jean-notch
+brew trust --cask neilujd-org/tap/jean-notch
+brew install --cask neilujd-org/tap/jean-notch
 ```
 
+The tap moved from `neilujd/tap` to `neilujd-org/tap`. An existing `neilujd/tap` keeps updating through GitHub's
+redirect; to use the new name, run `brew untap neilujd/tap` and install again.
+
 The app is ad-hoc signed, not notarized. Without Homebrew, get the `.pkg` or `.zip` from the
-[latest release](https://github.com/NeilujD/jean-notch/releases/latest):
+[latest release](https://github.com/neilujd-org/jean-notch/releases/latest):
 
 - **`.pkg`:** open it. When macOS blocks it, click **Open Anyway** in System Settings → Privacy & Security.
 - **`.zip`:** move `JeanNotch.app` to Applications, then run

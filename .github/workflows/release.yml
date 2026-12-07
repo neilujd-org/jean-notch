@@ -62,11 +62,11 @@ jobs:
           fi
         env:
           TAG: ${{ steps.notes.outputs.tag }}
-      # RELEASE_TOKEN must also cover NeilujD/homebrew-tap (scripts/setup-release-token.sh).
+      # RELEASE_TOKEN must also cover neilujd-org/homebrew-tap (scripts/setup-release-token.sh).
       - name: Update Homebrew cask
         run: |
           sha=$(shasum -a 256 "build/JeanNotch-$TAG.zip" | cut -d' ' -f1)
-          git clone --depth 1 "https://x-access-token:$TAP_TOKEN@github.com/NeilujD/homebrew-tap.git" tap
+          git clone --depth 1 "https://x-access-token:$TAP_TOKEN@github.com/${{ github.repository_owner }}/homebrew-tap.git" tap
           mkdir -p tap/Casks
           sed -e "s/@VERSION@/${TAG#v}/" -e "s/@SHA256@/$sha/" packaging/jean-notch.rb > tap/Casks/jean-notch.rb
           cd tap
