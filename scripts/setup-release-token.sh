@@ -213,8 +213,9 @@ can_push() {
 run_wizard() {
 
 TOTAL_STAGES=4
-REPO="NeilujD/jean-notch"
-TAP_REPO="NeilujD/homebrew-tap"
+OWNER="neilujd-org"
+REPO="$OWNER/jean-notch"
+TAP_REPO="$OWNER/homebrew-tap"
 
 banner "jean-notch: RELEASE_TOKEN setup"
 
@@ -233,14 +234,19 @@ if [[ "$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null)" != "$
   exit 1
 fi
 say "gh user: $(gh api user -q .login)  ·  repo: $REPO"
-note "The token must belong to the repo owner (NeilujD)."
+note "The token's resource owner must be the organisation ($OWNER): a token owned by your"
+note "user account cannot write to the organisation's repos."
 pause
 
 # ── 2. Create the token ───────────────────────────────────────────────────
 stage "Create a fine-grained token on GitHub"
+open_url "https://github.com/organizations/$OWNER/settings/personal-access-tokens"
+step "First, in $OWNER → Settings → Personal access tokens: allow access via fine-grained tokens."
+note "    A token made by an organisation owner needs no approval."
+pause "Fine-grained tokens allowed? Press Enter"
 open_url "https://github.com/settings/personal-access-tokens/new"
 step "Token name: jean-notch RELEASE_TOKEN"
-step "Resource owner: NeilujD"
+step "Resource owner: $OWNER"
 step "Expiration: Custom → about 1 year from today (note the date for stage 4)"
 step "Repository access: Only select repositories → jean-notch and homebrew-tap"
 step "Permissions → Repository permissions:"

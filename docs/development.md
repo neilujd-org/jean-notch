@@ -80,7 +80,7 @@ Releases are automated (`.github/workflows/release.yml`, `scripts/release.py`):
 4. **Merging the release PR** builds `JeanNotch-vX.Y.Z.zip` and `.pkg` (`scripts/package.sh`), tags the commit and publishes the
    GitHub Release. The notes copy the README's **Known limits** section. Then it fills
    `packaging/jean-notch.rb` with the version and zip SHA-256 and pushes it to
-   [NeilujD/homebrew-tap](https://github.com/NeilujD/homebrew-tap). Edit the cask here, not in the tap.
+   [neilujd-org/homebrew-tap](https://github.com/neilujd-org/homebrew-tap). Edit the cask here, not in the tap.
 
 Setup: a fine-grained token (this repo and `homebrew-tap` only; Contents and Pull requests: read and write) in the
 `RELEASE_TOKEN` secret, so CI runs on the release PR. Run `scripts/setup-release-token.sh`: it
