@@ -27,9 +27,13 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
 
   # The release PR was merged: build the app, tag the commit, publish the GitHub Release.
+  # Each run is a deployment to the `production` environment, linked to its GitHub Release.
   publish:
     if: "${{ startsWith(github.event.head_commit.message, 'chore(release): v') }}"
     runs-on: macos-26
+    environment:
+      name: production
+      url: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ steps.notes.outputs.tag }}
     permissions:
       contents: write
     env:

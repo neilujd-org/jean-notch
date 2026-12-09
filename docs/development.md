@@ -81,6 +81,8 @@ Releases are automated (`.github/workflows/release.yml`, `scripts/release.py`):
    GitHub Release. The notes copy the README's **Known limits** section. Then it fills
    `packaging/jean-notch.rb` with the version and zip SHA-256 and pushes it to
    [neilujd-org/homebrew-tap](https://github.com/neilujd-org/homebrew-tap). Edit the cask here, not in the tap.
+   This job deploys to the `production` environment: the repo's **Deployments** page lists each
+   release with a link to its GitHub Release.
 
 Setup: a fine-grained token (this repo and `homebrew-tap` only; Contents and Pull requests: read and write) in the
 `RELEASE_TOKEN` secret, so CI runs on the release PR. Run `scripts/setup-release-token.sh`: it
