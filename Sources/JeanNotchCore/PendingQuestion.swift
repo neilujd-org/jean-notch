@@ -269,7 +269,7 @@ public struct SessionDetail: Decodable, Sendable {
 /// Questions asked as text: each one a question line, a reply cue ("Reply with a number:" or
 /// "Reply with one or more numbers:") and a numbered list of 2 to 8 options. Jean's prompt asks
 /// every backend for this form when it has no question tool.
-/// Port of `parseInlineQuestions` in Jean's src/components/chat/inline-question-utils.ts (v1.0.19),
+/// Port of `parseInlineQuestions` in Jean's src/components/chat/inline-question-utils.ts (v1.1.1),
 /// so the notch shows a question exactly when Jean shows buttons.
 struct InlineQuestions {
     let questions: [PendingQuestion.Question]
@@ -335,6 +335,19 @@ struct InlineQuestions {
 
         func isBlank(_ line: String) -> Bool { line.allSatisfy(\.isWhitespace) }
         func hasCue(_ index: Int) -> Bool { lines[index].range(of: cue, options: .regularExpression) != nil }
+        func listItem(_ index: Int) -> Regex<(Substring, Substring, Substring)>.Match? {
+            lines[index].wholeMatch(of: /\s{0,3}([0-9]{1,2})[.)]\s+(.+?)\s*/)
+        }
+        func nextLine(after index: Int) -> Int? { lines[(index + 1)...].firstIndex { !isBlank($0) } }
+        // A numbered question ("3. Which rule?") has the cue, or a cue line follows it and starts
+        // a new "1." list. It is not an option of the list above it.
+        func isNumberedQuestion(_ index: Int) -> Bool {
+            guard listItem(index) != nil else { return false }
+            if hasCue(index) { return true }
+            guard let cueLine = nextLine(after: index), hasCue(cueLine), listItem(cueLine) == nil,
+                  let next = nextLine(after: cueLine) else { return false }
+            return listItem(next)?.1 == "1"
+        }
         func closeList() {
             guard var list = current, list.options.count >= 2 else { return }
             let before = lines[..<list.start].lastIndex { !isBlank($0) }
@@ -345,7 +358,7 @@ struct InlineQuestions {
         }
 
         for (index, line) in lines.enumerated() {
-            guard let item = line.wholeMatch(of: /\s{0,3}([0-9]{1,2})[.)]\s+(.+?)\s*/) else {
+            guard !isNumberedQuestion(index), let item = listItem(index) else {
                 // Blank lines and indented continuation lines stay inside a list.
                 if !isBlank(line), line.prefixMatch(of: /\s{2,}\S/) == nil {
                     closeList()

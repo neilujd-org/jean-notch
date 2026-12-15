@@ -126,9 +126,9 @@ private func textDetail(_ content: String) throws -> SessionDetail {
 
     #expect(InlineQuestions("Reply with a number:\n1. A\n2. B")?.questions.first?.question == "Choose an option")
 
-    // The first list's cue is the second list's first item: no question line is left for it.
+    // A numbered line with the cue is a question (Jean v1.1.1), so "2. Z" alone is no list.
     let sharedCue = InlineQuestions("A?\n1. X\n2. Y\n1. Reply with a number\n2. Z\nReply with a number.")
-    #expect(sharedCue?.questions.map(\.question) == ["A?", "Choose an option"])
+    #expect(sharedCue?.questions.map(\.question) == ["A?"])
 
     let cueTwice = InlineQuestions("Reply with a number. Reply with the option you like: which?\n1. Red\n2. Blue")
     #expect(cueTwice?.questions.first?.question == "Reply with the option you like: which?")
@@ -173,6 +173,31 @@ private let twoQuestions = [
     #expect(asked.questions.map { $0.options.map(\.label) } == [["Hash only", "Full text"], ["Local", "Remote", "None"]])
     #expect(asked.questions.map(\.multiSelect) == [false, true])
     #expect(asked.rest == "Two choices left.")
+}
+
+// Ported from Jean v1.1.1 src/components/chat/inline-question-utils.test.ts.
+@Test func jeanReadsNumberedQuestionsAsQuestionsNotOptions() throws {
+    let text = [
+        "1. OSS threshold: are we registered? Reply with a number:",
+        "1. Yes",
+        "2. No",
+        "2. Exchange rate: which rule?",
+        "Reply with a number:",
+        "1. Original rate",
+        "2. Rate on the correction day",
+        "3. Ask the adviser",
+        "3. Index gap: how do we check it? Reply with a number:",
+        "1. Run the test",
+        "2. Skip it",
+    ].joined(separator: "\n")
+    let asked = try #require(InlineQuestions(text))
+    #expect(asked.questions == [
+        .init(question: "1. OSS threshold: are we registered?", options: [.init(label: "Yes"), .init(label: "No")]),
+        .init(question: "2. Exchange rate: which rule?", options: [
+            .init(label: "Original rate"), .init(label: "Rate on the correction day"), .init(label: "Ask the adviser"),
+        ]),
+        .init(question: "3. Index gap: how do we check it?", options: [.init(label: "Run the test"), .init(label: "Skip it")]),
+    ])
 }
 
 @Test func multiSelectCuesFollowJean() {
