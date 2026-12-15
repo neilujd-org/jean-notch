@@ -2,6 +2,6 @@
 build/
 .swiftpm/
 .DS_Store
-.ai/todo.md
+.ai/
 .remember/
 __pycache__/
